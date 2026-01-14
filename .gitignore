@@ -1,0 +1,61 @@
+# Dependencies
+node_modules/
+ui/node_modules/
+
+# Build outputs
+dist/
+ui/dist/
+src-tauri/target/
+
+# Music files (local library - not committed)
+death_audio_player_v1_music/
+*.mp3
+*.wav
+*.flac
+*.ogg
+*.m4a
+
+# Environment files
+.env
+.env.local
+.env.*.local
+
+# OS files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# IDE / Editor
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# Tauri
+src-tauri/WixTools/
+src-tauri/*.msi
+src-tauri/*.exe
+src-tauri/*.dmg
+src-tauri/*.app
+src-tauri/*.deb
+src-tauri/*.AppImage
+
+# Rust
+**/*.rs.bk
+Cargo.lock
+!src-tauri/Cargo.lock
+
+# TypeScript
+*.tsbuildinfo
+
+# Cache
+.cache/
+.parcel-cache/
+.eslintcache

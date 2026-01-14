@@ -1,0 +1,130 @@
+/**
+ * index.css
+ * 
+ * Estilos globales base para la aplicación.
+ * Se carga antes de App.css y define estilos fundamentales.
+ */
+
+/* Importar fuente pixel-art de Google Fonts */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap');
+
+/* Reset global */
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* Configuración del HTML y Body */
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #0a0a1a;
+  color: #ffffff;
+  font-family: "Press Start 2P", "Courier New", Consolas, monospace;
+  font-size: 12px;
+  line-height: 1.5;
+  
+  /* Prevenir selección de texto en toda la app */
+  user-select: none;
+  -webkit-user-select: none;
+  
+  /* Suavizado de fuentes desactivado para look pixelado */
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: unset;
+  font-smooth: never;
+  
+  /* Renderizado pixelado */
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+}
+
+/* Contenedor raíz de React */
+#root {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Estilos base para links */
+a {
+  color: #e94560;
+  text-decoration: none;
+}
+
+a:hover {
+  color: #ff6b8a;
+  text-decoration: underline;
+}
+
+/* Estilos base para botones */
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+button:focus {
+  outline: 2px solid #e94560;
+  outline-offset: 2px;
+}
+
+/* Estilos base para inputs */
+input,
+textarea,
+select {
+  font-family: inherit;
+  font-size: inherit;
+  color: inherit;
+  background-color: #1a1a2e;
+  border: 2px solid #333;
+  padding: 8px;
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: #e94560;
+}
+
+/* Deshabilitar el arrastre de imágenes */
+img {
+  -webkit-user-drag: none;
+  user-drag: none;
+  pointer-events: none;
+}
+
+/* Estilos para listas */
+ul,
+ol {
+  list-style: none;
+}
+
+/* Efecto de escanlines CRT opcional (descomentrar para activar) */
+/*
+body::after {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  background: repeating-linear-gradient(
+    0deg,
+    rgba(0, 0, 0, 0.1),
+    rgba(0, 0, 0, 0.1) 1px,
+    transparent 1px,
+    transparent 2px
+  );
+  z-index: 9999;
+}
+*/

@@ -1,0 +1,56 @@
+{
+  "description": "UI overlay rectangles for MainWindow - absolute pixel coords relative to 800x800 background",
+  "baseWidth": 800,
+  "baseHeight": 800,
+  "overlays": {
+    "time_display": {
+      "x": 40,
+      "y": 50,
+      "w": 260,
+      "h": 160,
+      "description": "Shows current time / total time (mm:ss / mm:ss)"
+    },
+    "title_display": {
+      "x": 310,
+      "y": 80,
+      "w": 470,
+      "h": 50,
+      "description": "Shows ARTIST - ALBUM - TRACK"
+    },
+    "format_display": {
+      "x": 330,
+      "y": 130,
+      "w": 220,
+      "h": 45,
+      "description": "Shows audio format info (320 Kbps 44 Hz)"
+    },
+    "aux_display": {
+      "x": 570,
+      "y": 130,
+      "w": 160,
+      "h": 45,
+      "description": "Auxiliary status display (READY, PLAYING, etc.)"
+    },
+    "progress_bar": {
+      "x": 48,
+      "y": 246,
+      "w": 704,
+      "h": 10,
+      "description": "Track progress bar - click to seek"
+    },
+    "volume_bar": {
+      "x": 523,
+      "y": 299,
+      "w": 225,
+      "h": 12,
+      "description": "Volume slider bar"
+    },
+    "playlist_area": {
+      "x": 40,
+      "y": 420,
+      "w": 720,
+      "h": 310,
+      "description": "Scrollable playlist area"
+    }
+  }
+}

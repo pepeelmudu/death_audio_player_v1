@@ -1,0 +1,90 @@
+{
+  "section": "main",
+  "description": "Hotspots for MainWindow - clickable invisible buttons over painted UI elements",
+  "baseWidth": 800,
+  "baseHeight": 800,
+  "hotspots": [
+    {
+      "id": "btn-library",
+      "label": "Open Library",
+      "x": 581,
+      "y": 185,
+      "w": 45,
+      "h": 46,
+      "action": "library"
+    },
+    {
+      "id": "btn-search",
+      "label": "Open Search",
+      "x": 643,
+      "y": 188,
+      "w": 50,
+      "h": 46,
+      "action": "search"
+    },
+    {
+      "id": "btn-settings",
+      "label": "Settings",
+      "x": 708,
+      "y": 187,
+      "w": 50,
+      "h": 49,
+      "action": "settings"
+    },
+    {
+      "id": "btn-prev",
+      "label": "Previous Track",
+      "x": 39,
+      "y": 308,
+      "w": 33,
+      "h": 39,
+      "action": "previous"
+    },
+    {
+      "id": "btn-next",
+      "label": "Next Track",
+      "x": 185,
+      "y": 308,
+      "w": 30,
+      "h": 38,
+      "action": "next"
+    },
+    {
+      "id": "btn-play",
+      "label": "Play",
+      "x": 253,
+      "y": 302,
+      "w": 47,
+      "h": 47,
+      "action": "play"
+    },
+    {
+      "id": "btn-pause",
+      "label": "Pause",
+      "x": 344,
+      "y": 303,
+      "w": 44,
+      "h": 47,
+      "action": "pause"
+    },
+    {
+      "id": "btn-shuffle",
+      "label": "Shuffle",
+      "x": 428,
+      "y": 303,
+      "w": 46,
+      "h": 46,
+      "action": "shuffle"
+    },
+    {
+      "id": "btn-mute",
+      "label": "Mute/Unmute",
+      "x": 630,
+      "y": 341,
+      "w": 35,
+      "h": 32,
+      "action": "mute"
+    }
+  ]
+}
+

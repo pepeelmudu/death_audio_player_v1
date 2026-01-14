@@ -1,0 +1,624 @@
+/**
+ * App.css
+ * 
+ * Estilos globales para la aplicación Death Audio Player.
+ * Incluye estilos para las 3 ventanas: Main, Search, Library.
+ * 
+ * Reglas de renderizado pixel-art:
+ * - image-rendering: pixelated (sin suavizado)
+ * - Escalado proporcional (aspect-ratio 1:1)
+ * - Sin interpolación
+ * 
+ * Tamaño base: 800x800 (cuadrado)
+ */
+
+/* ============================================
+   ANIMACIÓN MARQUEE PARA TÍTULO
+   ============================================ */
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0%);
+  }
+  100% {
+    transform: translateX(-100%);
+  }
+}
+
+/* ============================================
+   RESET Y ESTILOS BASE
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Paleta de colores - tema oscuro con acentos rojos */
+  --color-bg-dark: #0a0a1a;
+  --color-bg-medium: #0f0f23;
+  --color-bg-light: #1a1a2e;
+  --color-accent: #e94560;
+  --color-accent-hover: #ff6b8a;
+  --color-success: #00ff88;
+  --color-text-primary: #ffffff;
+  --color-text-secondary: #cccccc;
+  --color-text-muted: #666666;
+  
+  /* Tipografía */
+  --font-pixel: "Press Start 2P", "Courier New", monospace;
+  --font-mono: "Courier New", Consolas, monospace;
+  
+  /* Tamaño base de ventana (cuadrado) */
+  --window-size: 800px;
+}
+
+/* ============================================
+   APP ROOT - Escalado proporcional
+   ============================================ */
+
+.app-root {
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--color-bg-dark);
+  
+  /* Forzar aspect ratio 1:1 en el contenido */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ============================================
+   CONTENEDOR DE VENTANA (común a todas)
+   ============================================ */
+
+.window-container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  
+  /* Mantener aspect ratio 1:1 y escalar proporcionalmente */
+  aspect-ratio: 1 / 1;
+  max-width: 100vmin;
+  max-height: 100vmin;
+}
+
+/* Fondo de ventana - renderizado pixel-perfect */
+.window-background {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  
+  /* CRÍTICO: Usar contain para escalar proporcionalmente sin estirar */
+  background-size: contain;
+  background-position: center;
+  background-repeat: no-repeat;
+  
+  /* CRÍTICO: Renderizado pixelado sin suavizado */
+  image-rendering: pixelated;
+  image-rendering: -moz-crisp-edges;
+  image-rendering: crisp-edges;
+  -ms-interpolation-mode: nearest-neighbor;
+  
+  z-index: 1;
+}
+
+/* Contenido de ventana (sobre el fondo) */
+.window-content {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  
+  /* Padding proporcional al tamaño de ventana */
+  padding: 2.5%;
+}
+
+/* ============================================
+   HEADER DE VENTANA
+   ============================================ */
+
+.window-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 1.25% 2.5%;
+  margin-bottom: 2.5%;
+}
+
+.window-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(10px, 2vmin, 16px);
+  color: var(--color-accent);
+  text-shadow: 2px 2px 0 #000;
+  letter-spacing: 2px;
+}
+
+.close-button {
+  width: clamp(30px, 5vmin, 40px);
+  height: clamp(30px, 5vmin, 40px);
+  background: rgba(233, 69, 96, 0.3);
+  border: 2px solid var(--color-accent);
+  color: var(--color-accent);
+  font-size: clamp(14px, 2.5vmin, 20px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  font-family: var(--font-pixel);
+}
+
+.close-button:hover {
+  background: var(--color-accent);
+  color: #000;
+}
+
+/* ============================================
+   VENTANA PRINCIPAL (MainWindow)
+   ============================================ */
+
+.main-window .window-toolbar {
+  position: absolute;
+  top: 2.5%;
+  right: 2.5%;
+  display: flex;
+  gap: 1.25%;
+  z-index: 100;
+}
+
+.toolbar-button {
+  width: clamp(35px, 6vmin, 50px);
+  height: clamp(35px, 6vmin, 50px);
+  background: rgba(26, 26, 46, 0.8);
+  border: 2px solid var(--color-accent);
+  color: var(--color-text-primary);
+  font-size: clamp(16px, 3vmin, 24px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.toolbar-button:hover {
+  background: var(--color-accent);
+  transform: scale(1.1);
+}
+
+.main-player-area {
+  flex: 0 0 auto;
+  /* El PlayerSection define su propia altura */
+}
+
+.main-playlist-area {
+  flex: 1;
+  overflow: hidden;
+}
+
+/* ============================================
+   VENTANA DE BÚSQUEDA (SearchWindow)
+   ============================================ */
+
+.search-window .window-content {
+  gap: 2.5%;
+}
+
+/* Barra de búsqueda */
+.search-bar {
+  display: flex;
+  gap: 1.25%;
+  padding: 1.25%;
+  background: rgba(26, 26, 46, 0.8);
+  border: 2px solid var(--color-accent);
+}
+
+.search-input {
+  flex: 1;
+  padding: clamp(8px, 1.5vmin, 15px);
+  background: var(--color-bg-dark);
+  border: 2px solid #333;
+  color: var(--color-text-primary);
+  font-family: var(--font-pixel);
+  font-size: clamp(8px, 1.5vmin, 12px);
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: var(--color-accent);
+}
+
+.search-input::placeholder {
+  color: var(--color-text-muted);
+}
+
+.search-submit {
+  padding: clamp(8px, 1.5vmin, 15px) clamp(15px, 3vmin, 25px);
+  background: var(--color-accent);
+  border: none;
+  color: #000;
+  font-size: clamp(14px, 2.5vmin, 20px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.search-submit:hover:not(:disabled) {
+  background: var(--color-accent-hover);
+}
+
+.search-submit:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* Resultados de búsqueda */
+.search-results,
+.downloads-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: rgba(26, 26, 46, 0.6);
+  border: 2px solid rgba(233, 69, 96, 0.3);
+  padding: 1.875%;
+  overflow: hidden;
+}
+
+.section-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(8px, 1.5vmin, 12px);
+  color: var(--color-accent);
+  margin-bottom: 1.875%;
+  padding-bottom: 1.25%;
+  border-bottom: 1px solid rgba(233, 69, 96, 0.3);
+}
+
+.results-list,
+.downloads-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1%;
+}
+
+.result-item,
+.download-item {
+  display: flex;
+  align-items: center;
+  padding: 1.5%;
+  background: rgba(15, 15, 35, 0.8);
+  border: 1px solid #333;
+  transition: all 0.2s ease;
+}
+
+.result-item:hover {
+  border-color: var(--color-accent);
+  background: rgba(233, 69, 96, 0.1);
+}
+
+.result-info,
+.download-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5%;
+}
+
+.result-title,
+.download-filename {
+  font-family: var(--font-pixel);
+  font-size: clamp(7px, 1.25vmin, 10px);
+  color: var(--color-text-primary);
+}
+
+.result-artist,
+.download-status {
+  font-family: var(--font-pixel);
+  font-size: clamp(6px, 1vmin, 8px);
+  color: var(--color-text-muted);
+}
+
+.result-duration {
+  font-family: var(--font-pixel);
+  font-size: clamp(6px, 1.125vmin, 9px);
+  color: var(--color-success);
+  margin-left: auto;
+  margin-right: 1.875%;
+}
+
+.download-button {
+  padding: clamp(6px, 1.25vmin, 10px) clamp(10px, 1.875vmin, 15px);
+  background: transparent;
+  border: 2px solid var(--color-success);
+  color: var(--color-success);
+  font-size: clamp(12px, 2vmin, 16px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.download-button:hover {
+  background: var(--color-success);
+  color: #000;
+}
+
+/* Barra de progreso de descarga */
+.download-progress-bar {
+  width: 25%;
+  height: clamp(6px, 1vmin, 8px);
+  background: var(--color-bg-dark);
+  border: 1px solid #333;
+  margin: 0 1.875%;
+}
+
+.download-progress-fill {
+  height: 100%;
+  transition: width 0.3s ease;
+}
+
+.download-percent {
+  font-family: var(--font-pixel);
+  font-size: clamp(6px, 1.125vmin, 9px);
+  color: var(--color-text-muted);
+  min-width: 5%;
+  text-align: right;
+}
+
+/* ============================================
+   VENTANA DE BIBLIOTECA (LibraryWindow)
+   ============================================ */
+
+.library-layout {
+  flex: 1;
+  display: flex;
+  gap: 2.5%;
+  overflow: hidden;
+}
+
+/* Panel de carpetas */
+.folders-panel {
+  width: 35%;
+  min-width: 150px;
+  display: flex;
+  flex-direction: column;
+  background: rgba(26, 26, 46, 0.6);
+  border: 2px solid rgba(233, 69, 96, 0.3);
+  padding: 1.875%;
+}
+
+.folders-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1%;
+}
+
+.folder-item {
+  display: flex;
+  align-items: center;
+  gap: 1.5%;
+  padding: 1.5%;
+  background: rgba(15, 15, 35, 0.8);
+  border: 1px solid #333;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.folder-item:hover {
+  border-color: var(--color-accent);
+}
+
+.folder-item.selected {
+  border-color: var(--color-accent);
+  background: rgba(233, 69, 96, 0.2);
+}
+
+.folder-icon {
+  font-size: clamp(16px, 3vmin, 24px);
+}
+
+.folder-info {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5%;
+}
+
+.folder-name {
+  font-family: var(--font-pixel);
+  font-size: clamp(7px, 1.25vmin, 10px);
+  color: var(--color-text-primary);
+}
+
+.folder-count {
+  font-family: var(--font-pixel);
+  font-size: clamp(6px, 1vmin, 8px);
+  color: var(--color-text-muted);
+}
+
+.add-folder-button {
+  margin-top: 1.875%;
+  padding: 1.5%;
+  background: transparent;
+  border: 2px dashed var(--color-accent);
+  color: var(--color-accent);
+  font-family: var(--font-pixel);
+  font-size: clamp(7px, 1.25vmin, 10px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-folder-button:hover {
+  background: rgba(233, 69, 96, 0.2);
+}
+
+/* Panel de pistas */
+.tracks-panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  background: rgba(26, 26, 46, 0.6);
+  border: 2px solid rgba(233, 69, 96, 0.3);
+  padding: 1.875%;
+  overflow: hidden;
+}
+
+.tracks-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.875%;
+  padding-bottom: 1.25%;
+  border-bottom: 1px solid rgba(233, 69, 96, 0.3);
+}
+
+.tracks-header .section-title {
+  margin-bottom: 0;
+  padding-bottom: 0;
+  border-bottom: none;
+}
+
+.add-all-button {
+  padding: clamp(5px, 1vmin, 8px) clamp(10px, 1.875vmin, 15px);
+  background: var(--color-accent);
+  border: none;
+  color: #000;
+  font-family: var(--font-pixel);
+  font-size: clamp(6px, 1vmin, 8px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.add-all-button:hover {
+  background: var(--color-accent-hover);
+}
+
+.tracks-list {
+  flex: 1;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 1%;
+}
+
+.track-item {
+  display: flex;
+  align-items: center;
+  padding: 1.5%;
+  background: rgba(15, 15, 35, 0.8);
+  border: 1px solid #333;
+  transition: all 0.2s ease;
+}
+
+.track-item:hover {
+  border-color: var(--color-accent);
+  background: rgba(233, 69, 96, 0.1);
+}
+
+.track-info {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5%;
+}
+
+.track-title {
+  font-family: var(--font-pixel);
+  font-size: clamp(7px, 1.25vmin, 10px);
+  color: var(--color-text-primary);
+}
+
+.track-artist {
+  font-family: var(--font-pixel);
+  font-size: clamp(6px, 1vmin, 8px);
+  color: var(--color-text-muted);
+}
+
+.track-duration {
+  font-family: var(--font-pixel);
+  font-size: clamp(6px, 1.125vmin, 9px);
+  color: var(--color-success);
+  margin-right: 1.875%;
+}
+
+.add-track-button {
+  width: clamp(20px, 3.75vmin, 30px);
+  height: clamp(20px, 3.75vmin, 30px);
+  background: transparent;
+  border: 2px solid var(--color-success);
+  color: var(--color-success);
+  font-size: clamp(12px, 2vmin, 16px);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.add-track-button:hover {
+  background: var(--color-success);
+  color: #000;
+}
+
+/* ============================================
+   MENSAJES VACÍOS
+   ============================================ */
+
+.empty-message {
+  padding: 5% 2.5%;
+  text-align: center;
+  color: var(--color-text-muted);
+  font-family: var(--font-pixel);
+  font-size: clamp(7px, 1.25vmin, 10px);
+}
+
+/* ============================================
+   SCROLLBARS PERSONALIZADOS
+   ============================================ */
+
+::-webkit-scrollbar {
+  width: clamp(6px, 1vmin, 8px);
+  height: clamp(6px, 1vmin, 8px);
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-bg-dark);
+  border: 1px solid var(--color-bg-light);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-accent);
+  border: 1px solid var(--color-bg-dark);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-accent-hover);
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--color-accent) var(--color-bg-dark);
+}
+
+/* ============================================
+   RESPONSIVE - Ajustes para ventanas pequeñas
+   ============================================ */
+
+@media (max-width: 600px), (max-height: 600px) {
+  .library-layout {
+    flex-direction: column;
+  }
+  
+  .folders-panel {
+    width: 100%;
+    max-height: 30%;
+  }
+  
+  .window-content {
+    padding: 1.5%;
+  }
+}
