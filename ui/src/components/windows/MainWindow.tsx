@@ -6,7 +6,7 @@
  * con overlays de UI posicionados absolutamente y hotspots invisibles.
  */
 
-import React, { useEffect, useState, useCallback, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { invoke } from '@tauri-apps/api/core';
 import { HotspotLayer } from '../HotspotLayer';
 import { LibraryPanel } from '../LibraryPanel';
@@ -38,7 +38,6 @@ const formatTime = (seconds: number): string => {
  */
 export const MainWindow: React.FC = () => {
   const [imageLoaded, setImageLoaded] = useState(false);
-  const [containerSize, setContainerSize] = useState(BASE_SIZE);
   const [isLibraryOpen, setIsLibraryOpen] = useState(false);
   const containerRef = useRef<HTMLDivElement>(null);
   
@@ -71,36 +70,8 @@ export const MainWindow: React.FC = () => {
     img.src = mainBg;
   }, []);
 
-  // Calcular tamaño del contenedor basado en el elemento real
-  const updateSize = useCallback(() => {
-    if (containerRef.current) {
-      const rect = containerRef.current.getBoundingClientRect();
-      // Usar el menor de width/height para mantener cuadrado
-      const size = Math.min(rect.width, rect.height);
-      setContainerSize(size);
-    } else {
-      // Fallback: usar el tamaño de la ventana
-      const size = Math.min(window.innerWidth, window.innerHeight);
-      setContainerSize(size);
-    }
-  }, []);
-
-  useEffect(() => {
-    updateSize();
-    window.addEventListener('resize', updateSize);
-    // También actualizar después de un pequeño delay para asegurar que el DOM está listo
-    const timer = setTimeout(updateSize, 100);
-    return () => {
-      window.removeEventListener('resize', updateSize);
-      clearTimeout(timer);
-    };
-  }, [updateSize]);
-
-  // Factor de escala: las coordenadas en el JSON son para 800x800
-  const scale = containerSize / BASE_SIZE;
-  
-  // DEBUG: Log para verificar valores
-  console.log('DEBUG MainWindow:', { containerSize, scale, windowInner: { w: window.innerWidth, h: window.innerHeight } });
+  // Factor de escala: siempre 1 porque el contenedor es fijo 800x800
+  const scale = 1;
 
   /**
    * Maneja los clicks en los hotspots
@@ -230,8 +201,8 @@ export const MainWindow: React.FC = () => {
       className="main-window-wrapper"
       style={{
         display: 'flex',
-        width: '100%',
-        height: '100%',
+        width: isLibraryOpen ? '1600px' : '800px',
+        height: '800px',
         overflow: 'hidden',
         backgroundColor: '#0a0a1a',
       }}
@@ -244,9 +215,13 @@ export const MainWindow: React.FC = () => {
           position: 'relative',
           width: '800px',
           minWidth: '800px',
+          maxWidth: '800px',
           height: '800px',
+          minHeight: '800px',
+          maxHeight: '800px',
           overflow: 'hidden',
           backgroundColor: '#0a0a1a',
+          flexShrink: 0,
         }}
       >
       {/* Fondo pixel-perfect 800x800 */}
@@ -256,10 +231,10 @@ export const MainWindow: React.FC = () => {
           position: 'absolute',
           top: 0,
           left: 0,
-          width: '100%',
-          height: '100%',
+          width: '800px',
+          height: '800px',
           backgroundImage: imageLoaded ? `url(${mainBg})` : 'none',
-          backgroundSize: '100% 100%',
+          backgroundSize: '800px 800px',
           backgroundPosition: 'top left',
           backgroundRepeat: 'no-repeat',
           imageRendering: 'pixelated',

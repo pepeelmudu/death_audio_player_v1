@@ -247,7 +247,10 @@ export const LibraryPanel: React.FC<LibraryPanelProps> = ({ isOpen, onClose }) =
       style={{
         width: '800px',
         minWidth: '800px',
+        maxWidth: '800px',
         height: '800px',
+        minHeight: '800px',
+        maxHeight: '800px',
         backgroundColor: '#0a0a1a',
         backgroundImage: `url(${secondaryBg})`,
         backgroundSize: '800px 800px',
@@ -261,6 +264,7 @@ export const LibraryPanel: React.FC<LibraryPanelProps> = ({ isOpen, onClose }) =
         color: '#d52869',
         overflow: 'hidden',
         position: 'relative',
+        flexShrink: 0,
       }}
     >
       {/* Header */}
